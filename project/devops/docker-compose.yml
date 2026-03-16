@@ -1,0 +1,17 @@
+services:
+    copilot:
+        build:
+            context: ./copilot
+            args:
+                COPILOT_UID: ${COPILOT_UID:-1000}
+                COPILOT_GID: ${COPILOT_GID:-1000}
+        env_file:
+            - path: .env
+              required: false
+        volumes:
+            - ../workspace:/workspace
+            - ../data/copilot-state:/home/copilot/.copilot
+            - ../agents:/home/copilot/.copilot/agents:ro
+            - ../copilot-instructions.md:/home/copilot/.copilot/copilot-instructions.md:ro
+        stdin_open: true
+        tty: true

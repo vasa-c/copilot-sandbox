@@ -1,0 +1,31 @@
+networks:
+    internal:
+        internal: true
+
+services:
+    proxy:
+        build:
+            context: ./proxy
+        networks:
+            - internal
+            - default
+        volumes:
+            - ../tinyproxy.filter:/etc/tinyproxy/filter:ro
+        healthcheck:
+            test: ["CMD-SHELL", "bash -c 'echo >/dev/tcp/localhost/8888' 2>/dev/null"]
+            interval: 2s
+            timeout: 5s
+            retries: 15
+            start_period: 3s
+
+    copilot:
+        networks:
+            - internal
+        environment:
+            HTTP_PROXY: http://proxy:8888
+            HTTPS_PROXY: http://proxy:8888
+            http_proxy: http://proxy:8888
+            https_proxy: http://proxy:8888
+        depends_on:
+            proxy:
+                condition: service_healthy

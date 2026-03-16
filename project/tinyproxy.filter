@@ -1,0 +1,38 @@
+# Tinyproxy allowlist - POSIX extended regular expressions matched against hostname.
+# FilterURLs is Off, so patterns match the hostname only (no scheme/path).
+# Add or remove entries as needed for your project.
+
+# GitHub
+^github\.com$
+\.github\.com$
+^githubusercontent\.com$
+\.githubusercontent\.com$
+^githubassets\.com$
+\.githubassets\.com$
+^githubcopilot\.com$
+\.githubcopilot\.com$
+^ghcr\.io$
+
+# Debian apt
+^debian\.org$
+\.debian\.org$
+
+# Ubuntu apt (if switching base image)
+^ubuntu\.com$
+\.ubuntu\.com$
+^launchpad\.net$
+\.launchpad\.net$
+
+# npm
+^npmjs\.org$
+\.npmjs\.org$
+^npmjs\.com$
+\.npmjs\.com$
+^nodejs\.org$
+\.nodejs\.org$
+
+# PyPI
+^pypi\.org$
+\.pypi\.org$
+^pythonhosted\.org$
+\.pythonhosted\.org$
