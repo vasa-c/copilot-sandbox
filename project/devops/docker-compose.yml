@@ -12,6 +12,6 @@ services:
             - ../workspace:/workspace
             - ../data/copilot-state:/home/copilot/.copilot
             - ../agents:/home/copilot/.copilot/agents:ro
-            - ../copilot-instructions.md:/home/copilot/.copilot/copilot-instructions.md:ro
+            - ../copilot-instructions.md:/workspace/.github/copilot-instructions.md:ro
         stdin_open: true
         tty: true

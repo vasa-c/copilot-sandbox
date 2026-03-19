@@ -83,15 +83,11 @@ the copilot service definition does not change between modes; only the overlay f
 
 ## copilot-instructions.md
 
-`project/copilot-instructions.md` is mounted read-only into the container at `/home/copilot/.copilot/copilot-instructions.md`
-— one of the paths that the copilot CLI reads for persistent instructions on every launch. The copilot cannot modify it.
-
-Projects inside `/workspace` may have their own `.github/copilot-instructions.md` files. Those are read as project-level
-instructions and are not mounted separately — they are part of the workspace bind mount and are writable by the copilot.
+`project/copilot-instructions.md` is mounted read-only into the container at `/workspace/.github/copilot-instructions.md`
+— the path the Copilot CLI reads for project-level instructions on every launch. The copilot cannot modify it.
 
 The directory `project/data/copilot-state` is bind-mounted to `/home/copilot/.copilot` for persistence of command history,
-session state, and logs across container restarts. The read-only `copilot-instructions.md` mount overlays the specific file
-inside that directory.
+session state, and logs across container restarts.
 
 ## Custom agents
 
